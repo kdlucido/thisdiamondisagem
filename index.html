@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -248,21 +249,21 @@
     }
 
     /* DESKTOP: reliably display the title while hovering. */
-@media (hover: hover) and (pointer: fine) {
-  .supporters-grid .supporter-card:hover > .supporter-popup,
-  .supporters-grid .supporter-card:focus-within > .supporter-popup {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-}
+    @media (hover: hover) and (pointer: fine) {
+      .supporters-grid .supporter-card:hover > .supporter-popup,
+      .supporters-grid .supporter-card:focus-within > .supporter-popup {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+    }
 
-/* TOUCHSCREEN: display the title when the card is open. */
-.supporters-grid .supporter-card[open] > .supporter-popup {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
+    /* TOUCHSCREEN: display the title when the card is open. */
+    .supporters-grid .supporter-card[open] > .supporter-popup {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
 
     .supporters-cta {
       display: inline-block;
@@ -385,9 +386,7 @@
 
     <p>And if you or your organization would consider providing financial support, we’re beginning those conversations too.</p>
 
-    <p class="email">
-      <a href="mailto:thisdiamondisagem@gmail.com" class="btn">thisdiamondisagem@gmail.com</a>
-    </p>
+    <a href="mailto:thisdiamondisagem@gmail.com" class="btn">thisdiamondisagem@gmail.com</a>
 
     <p><em>All outreach at this stage is informal and exploratory.</em></p>
   </section>
@@ -397,7 +396,7 @@
 
     <div class="quote-carousel-track">
 
-      <!-- 1 -->
+      <!-- 4 -->
       <div class="quote-card white">
         <div class="quote-mark">“</div>
 
@@ -418,22 +417,6 @@
         <div class="quote-mark">“</div>
 
         <div class="quote-text">
-          This new ballpark could be an iconic centerpiece for San Mateo—a community that thrives, lives well, and benefits from smart investments that strengthen our neighborhoods for the long term.
-        </div>
-
-        <div class="quote-attribution">
-          <div class="quote-name">Alex Khojikian</div>
-          <div class="quote-role">
-            San Mateo City Manager
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 -->
-      <div class="quote-card white">
-        <div class="quote-mark">“</div>
-
-        <div class="quote-text">
           A vibrant ballpark isn’t just about baseball—it’s where neighbors meet at summer concerts, families share experiences, and San Mateo becomes an even more exciting place to call home.
         </div>
 
@@ -445,23 +428,7 @@
         </div>
       </div>
 
-      <!-- 4 -->
-      <div class="quote-card white">
-        <div class="quote-mark">“</div>
-
-        <div class="quote-text">
-          A vibrant ballpark isn’t just about baseball—it’s where neighbors meet at summer concerts, families share experiences, and San Mateo becomes an even more exciting place to call home.
-        </div>
-
-        <div class="quote-attribution">
-          <div class="quote-name">Chris Eckert</div>
-          <div class="quote-role">
-            SF Peninsula Real Estate Expert
-          </div>
-        </div>
-      </div>
-
-      <!-- 5 -->
+      <!-- 6 -->
       <div class="quote-card white">
         <div class="quote-mark">“</div>
 
@@ -477,7 +444,89 @@
         </div>
       </div>
 
-      <!-- 6 -->
+      <!-- 1 -->
+      <div class="quote-card green">
+        <div class="quote-mark">“</div>
+
+        <div class="quote-text">
+          This park can become a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
+        </div>
+
+        <div class="quote-attribution">
+          <div class="quote-name">Lisa Diaz Nash</div>
+          <div class="quote-role">
+            Former Mayor of San Mateo / Current Council Member, District 1
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="quote-card green">
+        <div class="quote-mark">“</div>
+
+        <div class="quote-text">
+          The ballpark has long been an important part of San Mateo’s community identity and downtown character.
+        </div>
+
+        <div class="quote-attribution">
+          <div class="quote-name">Mikenna Rase</div>
+          <div class="quote-role">
+            Community Member, San Mateo
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="quote-card green">
+        <div class="quote-mark">“</div>
+
+        <div class="quote-text">
+          At a new ballpark, seniors could stroll the site, sit in the plaza with a coffee, enjoy the outdoors—or watch a game.
+        </div>
+
+        <div class="quote-attribution">
+          <div class="quote-name">Tom Lease</div>
+          <div class="quote-role">
+            City of San Mateo Senior Advisory Commission
+          </div>
+        </div>
+      </div>
+
+      <!-- DUPLICATES FOR SEAMLESS LOOP -->
+
+      <!-- 4 DUP -->
+      <div class="quote-card white">
+        <div class="quote-mark">“</div>
+
+        <div class="quote-text">
+          This new ballpark could be an iconic centerpiece for San Mateo—a community that thrives, lives well, and benefits from smart investments that strengthen our neighborhoods for the long term.
+        </div>
+
+        <div class="quote-attribution">
+          <div class="quote-name">Alex Khojikian</div>
+          <div class="quote-role">
+            San Mateo City Manager
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 DUP -->
+      <div class="quote-card white">
+        <div class="quote-mark">“</div>
+
+        <div class="quote-text">
+          A vibrant ballpark isn’t just about baseball—it’s where neighbors meet at summer concerts, families share experiences, and San Mateo becomes an even more exciting place to call home.
+        </div>
+
+        <div class="quote-attribution">
+          <div class="quote-name">Chris Eckert</div>
+          <div class="quote-role">
+            SF Peninsula Real Estate Expert
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 DUP -->
       <div class="quote-card white">
         <div class="quote-mark">“</div>
 
@@ -500,22 +549,6 @@
         <div class="quote-mark">“</div>
 
         <div class="quote-text">
-          This park can become a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
-        </div>
-
-        <div class="quote-attribution">
-          <div class="quote-name">Lisa Diaz Nash</div>
-          <div class="quote-role">
-            Former Mayor of San Mateo / Current Council Member, District 1
-          </div>
-        </div>
-      </div>
-
-      <!-- 2 DUP -->
-      <div class="quote-card green">
-        <div class="quote-mark">“</div>
-
-        <div class="quote-text">
           This park should be a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
         </div>
 
@@ -527,7 +560,7 @@
         </div>
       </div>
 
-      <!-- 3 DUP -->
+      <!-- 5 DUP -->
       <div class="quote-card green">
         <div class="quote-mark">“</div>
 
@@ -543,39 +576,7 @@
         </div>
       </div>
 
-      <!-- 4 DUP -->
-      <div class="quote-card green">
-        <div class="quote-mark">“</div>
-
-        <div class="quote-text">
-          The ballpark has long been an important part of San Mateo’s community identity and downtown character.
-        </div>
-
-        <div class="quote-attribution">
-          <div class="quote-name">Mikenna Rase</div>
-          <div class="quote-role">
-            Community Member, San Mateo
-          </div>
-        </div>
-      </div>
-
-      <!-- 5 DUP -->
-      <div class="quote-card green">
-        <div class="quote-mark">“</div>
-
-        <div class="quote-text">
-          At a new ballpark, seniors could stroll the site, sit in the plaza with a coffee, enjoy the outdoors—or watch a game.
-        </div>
-
-        <div class="quote-attribution">
-          <div class="quote-name">Tom Lease</div>
-          <div class="quote-role">
-            City of San Mateo Senior Advisory Commission
-          </div>
-        </div>
-      </div>
-
-      <!-- 6 DUP -->
+      <!-- 3 DUP -->
       <div class="quote-card green">
         <div class="quote-mark">“</div>
 
@@ -621,6 +622,7 @@
         <div class="supporter-popup"><strong>Dave Schappert</strong>Retired PG&E Troubleman of 40 years, and 50-year resident of San Mateo</div>
       </details>
       
+
       <details class="supporter-card">
         <summary>Jan Busa</summary>
         <div class="supporter-popup"><strong>Jan Busa</strong>Board Member, San Mateo Sister City Toyonaka</div>
