@@ -1,73 +1,888 @@
 
-<!-- QUOTE CAROUSEL -->
-<section class="quote-carousel-section">
-  <div class="quote-carousel-track">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>This Diamond Is a Gem</title>
+  <link rel="preload" as="image" href="field.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 
-    <div class="quote-card green">
+  <style>
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* QUOTE CAROUSEL */
+
+    .quote-carousel-section {
+      width: 100%;
+      overflow: hidden;
+      margin: 60px 0;
+      position: relative;
+    }
+
+    .quote-carousel-track {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      animation: scrollQuotes 60s linear infinite;
+      padding: 10px 0;
+    }
+
+    .quote-carousel-track:hover {
+      animation-play-state: paused;
+    }
+
+    .quote-card {
+      width: 360px;
+      min-width: 360px;
+      max-width: 360px;
+      border-radius: 22px;
+      padding: 34px 28px 28px;
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    }
+
+    .quote-card.green {
+      background: #1f4d3a;
+      color: white;
+    }
+
+    .quote-card.white {
+      background: white;
+      color: #1d1d1d;
+    }
+
+    .quote-mark {
+      font-size: 70px;
+      line-height: 1;
+      opacity: 0.18;
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-weight: 700;
+    }
+
+    .quote-text {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      font-weight: 500;
+      margin-top: 36px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quote-attribution {
+      margin-top: auto;
+    }
+
+    .quote-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .quote-role {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      opacity: 0.88;
+    }
+
+    @keyframes scrollQuotes {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .quote-card {
+        width: 300px;
+        min-width: 300px;
+        max-width: 300px;
+        min-height: 340px;
+      }
+
+      .quote-text {
+        font-size: 1rem;
+      }
+    }
+
+    /* SUPPORTERS SECTION */
+
+    .supporters-section {
+      margin: 40px 0;
+      padding: 40px 20px;
+      background: #f7f4ec;
+      border-radius: 16px;
+      text-align: center;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .supporters-section h2 {
+      color: #1f4d3a;
+      font-family: inherit;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      margin: 0 0 10px;
+    }
+
+    .supporters-subtitle {
+      margin: 0 0 28px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .supporters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .supporter-card {
+      position: relative;
+      overflow: visible;
+      z-index: 1;
+      background: #ffffff;
+      border: 1px solid #d9ded7;
+      border-radius: 10px;
+      padding: 0;
+      min-width: 0;
+      box-sizing: border-box;
+      color: #1f4d3a;
+      text-align: center;
+    }
+
+    .supporter-card summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 12px 8px;
+      box-sizing: border-box;
+      color: #1f4d3a;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .supporter-more {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 12px 8px;
+      color: #1f4d3a;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.3;
+      box-sizing: border-box;
+    }
+
+    .supporter-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .supporter-card summary::marker {
+      content: "";
+    }
+
+    .supporter-card:hover,
+    .supporter-card:focus-within,
+    .supporter-card[open] {
+      border-color: #1f4d3a;
+      z-index: 100;
+    }
+
+    .supporter-popup {
+      display: none;
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: min(300px, 80vw);
+      box-sizing: border-box;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #1f4d3a;
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 400;
+      line-height: 1.5;
+      white-space: normal;
+      z-index: 1000;
+    }
+
+    .supporter-popup strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    /* DESKTOP: reliably display the title while hovering. */
+@media (hover: hover) and (pointer: fine) {
+  .supporters-grid .supporter-card:hover > .supporter-popup,
+  .supporters-grid .supporter-card:focus-within > .supporter-popup {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+/* TOUCHSCREEN: display the title when the card is open. */
+.supporters-grid .supporter-card[open] > .supporter-popup {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+    .supporters-cta {
+      display: inline-block;
+      margin-top: 10px;
+      color: #1f4d3a;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+
+    .supporters-cta:hover {
+      color: #326b50;
+    }
+
+    @media (max-width: 768px) {
+      .supporters-section {
+        padding: 24px 12px;
+      }
+
+      .supporters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .supporter-card summary {
+        min-height: 48px;
+        padding: 9px 5px;
+        font-size: 0.88rem;
+      }
+
+      .supporter-more {
+        min-height: 48px;
+        padding: 9px 5px;
+        font-size: 0.88rem;
+      }
+
+      .supporters-cta {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="accent-bar"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="field.jpg" alt="Fitzgerald Field" fetchpriority="high" loading="eager">
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+      <h1>A conversation about the future of Fitzgerald Field</h1>
+
+      <p>
+        Fitzgerald Field has long been part of Central Park in San Mateo. A community-led effort is underway to explore what this space could become—with input from residents, neighbors, and local stakeholders.
+      </p>
+
+      <p>
+        This is an early-stage, grassroots initiative focused on listening, learning, and understanding what the community values most—and what role this historic ballpark might play in the future.
+      </p>
+
+      <a href="mailto:thisdiamondisagem@gmail.com" class="btn">Be Part of the Conversation</a>
+    </div>
+  </section>
+
+  <!-- REALITY -->
+  <section class="card section">
+    <h2>A space with history—showing its age</h2>
+
+    <p>Fitzgerald Field has been part of San Mateo for generations.</p>
+
+    <p>Today, the facility shows clear signs of age and offers limited functionality—and for many, it has quietly faded from everyday use.</p>
+
+    <p><strong>How can the ballpark best serve the community in the years ahead?</strong></p>
+
+    <img src="foulpole.jpeg" class="image" alt="Foul pole at Fitzgerald Field">
+  </section>
+
+  <!-- COMMUNITY EFFORT -->
+  <section class="card section">
+    <h2>A community-led effort, and on deck is the Downtown Specific Plan process</h2>
+
+    <p>At this stage, the focus is simple—we aim to:</p>
+
+    <ul>
+      <li>Raise awareness</li>
+      <li>Gather input</li>
+      <li>Understand community interest</li>
+    </ul>
+
+    <p>The City of San Mateo is aware of this outreach effort. Insights and ideas generated will help inform future planning discussions, including the Downtown Specific Plan process to begin in 2027.</p>
+  </section>
+
+  <!-- WHY NOW -->
+  <section class="card section">
+    <h2>Why this matters</h2>
+
+    <p>San Mateo continues to grow, and the demand for quality community space continues to increase.</p>
+
+    <p>At the same time, Fitzgerald Field remains underutilized relative to its potential.</p>
+
+    <p><strong>Before anything is considered, we are looking for the community to weigh in:</strong></p>
+
+    <ul>
+      <li>Is there interest in rethinking this space?</li>
+      <li>What would make it more valuable to the city and community?</li>
+      <li>Who wants to help shape what’s possible?</li>
+    </ul>
+  </section>
+
+  <!-- Be part of the conversation -->
+  <section class="card section">
+    <h2>Be part of the conversation</h2>
+
+    <p>If you have thoughts, ideas, or questions—we’d like to hear from you.</p>
+
+    <p>If you’re interested in helping move this effort forward, we’d welcome that as well.</p>
+
+    <p>And if you or your organization would consider providing financial support, we’re beginning those conversations too.</p>
+
+    <p class="email">
+      <a href="mailto:thisdiamondisagem@gmail.com" class="btn">thisdiamondisagem@gmail.com</a>
+    </p>
+
+    <p><em>All outreach at this stage is informal and exploratory.</em></p>
+  </section>
+
+  <!-- QUOTE CAROUSEL -->
+  <section class="quote-carousel-section">
+    <div class="quote-carousel-track">
+
+      <!-- Ten distinct quotes, followed by one matching set for the seamless loop. -->
+      <div class="quote-card green">
       <div class="quote-mark">“</div>
       <div class="quote-text">
-        Central Park is perhaps the most treasured and visited public park in San Mateo and holds special value to the community due to its unique mix of amenities and historic features.
-      </div>
+                Central Park is perhaps the most treasured and visited public park in San Mateo and holds special value to the community due to its unique mix of amenities and historic features.
+              </div>
       <div class="quote-attribution">
-        <div class="quote-name">Alex Khojikian</div>
-        <div class="quote-role">San Mateo City Manager</div>
+      <div class="quote-name">Alex Khojikian</div>
+      <div class="quote-role">
+                  San Mateo City Manager
+                </div>
       </div>
-    </div>
+      </div>
 
-    <div class="quote-card white">
+      <div class="quote-card white">
       <div class="quote-mark">“</div>
       <div class="quote-text">
-        A vibrant ballpark isn’t just about baseball—it’s where neighbors meet at summer concerts, families share experiences, and San Mateo becomes an even more exciting place to call home.
-      </div>
+                This new ballpark could be an iconic centerpiece for San Mateo—a community that thrives, lives well, and benefits from smart investments that strengthen our neighborhoods for the long term.
+              </div>
       <div class="quote-attribution">
-        <div class="quote-name">Chris Eckert</div>
-        <div class="quote-role">SF Peninsula Real Estate Expert</div>
+      <div class="quote-name">Alex Khojikian</div>
+      <div class="quote-role">
+                  San Mateo City Manager
+                </div>
       </div>
-    </div>
+      </div>
 
-    <div class="quote-card green">
+      <div class="quote-card green">
       <div class="quote-mark">“</div>
       <div class="quote-text">
-        San Mateo deserves a multi-use field that reflects the pride of this community—for all sports, events, and activities.
-      </div>
+                A vibrant ballpark isn’t just about baseball—it’s where neighbors meet at summer concerts, families share experiences, and San Mateo becomes an even more exciting place to call home.
+              </div>
       <div class="quote-attribution">
-        <div class="quote-name">Kevin Lucido</div>
-        <div class="quote-role">Founder and Community Advocate, This Diamond is a Gem; 40+ year resident of San Mateo</div>
+      <div class="quote-name">Chris Eckert</div>
+      <div class="quote-role">
+                  SF Peninsula Real Estate Expert
+                </div>
       </div>
-    </div>
+      </div>
 
-    <div class="quote-card white">
+      <div class="quote-card white">
       <div class="quote-mark">“</div>
       <div class="quote-text">
-        This park can become a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
-      </div>
+                San Mateo deserves a multi-use field that reflects the pride of this community—for all sports, events, and activities.
+              </div>
       <div class="quote-attribution">
-        <div class="quote-name">Lisa Diaz Nash</div>
-        <div class="quote-role">Former Mayor of San Mateo / Current Council Member, District 1</div>
+      <div class="quote-name">Kevin Lucido</div>
+      <div class="quote-role">
+                  Founder and Community Advocate, This Diamond is a Gem; 40+ year resident of San Mateo
+                </div>
       </div>
-    </div>
+      </div>
 
-    <div class="quote-card green">
+      <div class="quote-card green">
       <div class="quote-mark">“</div>
       <div class="quote-text">
-        The ballpark has long been an important part of San Mateo’s community identity and downtown character.
-      </div>
+                San Mateo deserves a ballpark that reflects the pride of this community—for sports, events, and future generations.
+              </div>
       <div class="quote-attribution">
-        <div class="quote-name">Mikenna Rase</div>
-        <div class="quote-role">Community Member, San Mateo</div>
+      <div class="quote-name">Kevin Lucido</div>
+      <div class="quote-role">
+                  Founder and Community Advocate, This Diamond is a Gem; 40+ year resident of San Mateo
+                </div>
       </div>
-    </div>
+      </div>
 
-    <div class="quote-card white">
+      <div class="quote-card white">
       <div class="quote-mark">“</div>
       <div class="quote-text">
-        At a new ballpark, seniors could stroll the site, sit in the plaza with a coffee, enjoy the outdoors—or watch a game.
-      </div>
+                This park can become a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
+              </div>
       <div class="quote-attribution">
-        <div class="quote-name">Tom Lease</div>
-        <div class="quote-role">City of San Mateo Senior Advisory Commission</div>
+      <div class="quote-name">Lisa Diaz Nash</div>
+      <div class="quote-role">
+                  Former Mayor of San Mateo / Current Council Member, District 1
+                </div>
       </div>
+      </div>
+
+      <div class="quote-card green">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                This park should be a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Lisa Diaz Nash</div>
+      <div class="quote-role">
+                  Former Mayor of San Mateo / Current Council Member, District 1
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card white">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                The ballpark has long been an important part of San Mateo’s community identity and downtown character.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Mikenna Rase</div>
+      <div class="quote-role">
+                  Community Member, San Mateo
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card green">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                At a new ballpark, seniors could stroll the site, sit in the plaza with a coffee, enjoy the outdoors—or watch a game.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Tom Lease</div>
+      <div class="quote-role">
+                  City of San Mateo Senior Advisory Commission
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card white">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                At a new ballpark, seniors would love to stroll the site, sit in the plaza with a coffee, enjoy the outdoors—or watch a game.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Tom Lease</div>
+      <div class="quote-role">
+                  City of San Mateo Senior Advisory Commission
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card green">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                Central Park is perhaps the most treasured and visited public park in San Mateo and holds special value to the community due to its unique mix of amenities and historic features.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Alex Khojikian</div>
+      <div class="quote-role">
+                  San Mateo City Manager
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card white">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                This new ballpark could be an iconic centerpiece for San Mateo—a community that thrives, lives well, and benefits from smart investments that strengthen our neighborhoods for the long term.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Alex Khojikian</div>
+      <div class="quote-role">
+                  San Mateo City Manager
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card green">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                A vibrant ballpark isn’t just about baseball—it’s where neighbors meet at summer concerts, families share experiences, and San Mateo becomes an even more exciting place to call home.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Chris Eckert</div>
+      <div class="quote-role">
+                  SF Peninsula Real Estate Expert
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card white">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                San Mateo deserves a multi-use field that reflects the pride of this community—for all sports, events, and activities.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Kevin Lucido</div>
+      <div class="quote-role">
+                  Founder and Community Advocate, This Diamond is a Gem; 40+ year resident of San Mateo
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card green">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                San Mateo deserves a ballpark that reflects the pride of this community—for sports, events, and future generations.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Kevin Lucido</div>
+      <div class="quote-role">
+                  Founder and Community Advocate, This Diamond is a Gem; 40+ year resident of San Mateo
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card white">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                This park can become a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Lisa Diaz Nash</div>
+      <div class="quote-role">
+                  Former Mayor of San Mateo / Current Council Member, District 1
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card green">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                This park should be a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Lisa Diaz Nash</div>
+      <div class="quote-role">
+                  Former Mayor of San Mateo / Current Council Member, District 1
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card white">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                The ballpark has long been an important part of San Mateo’s community identity and downtown character.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Mikenna Rase</div>
+      <div class="quote-role">
+                  Community Member, San Mateo
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card green">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                At a new ballpark, seniors could stroll the site, sit in the plaza with a coffee, enjoy the outdoors—or watch a game.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Tom Lease</div>
+      <div class="quote-role">
+                  City of San Mateo Senior Advisory Commission
+                </div>
+      </div>
+      </div>
+
+      <div class="quote-card white">
+      <div class="quote-mark">“</div>
+      <div class="quote-text">
+                At a new ballpark, seniors would love to stroll the site, sit in the plaza with a coffee, enjoy the outdoors—or watch a game.
+              </div>
+      <div class="quote-attribution">
+      <div class="quote-name">Tom Lease</div>
+      <div class="quote-role">
+                  City of San Mateo Senior Advisory Commission
+                </div>
+      </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SUPPORTERS -->
+  <section class="supporters-section">
+    <h2>You’re in good company</h2>
+    <p class="supporters-subtitle">Just some of the people who believe Fitzgerald Field is worth preserving and improving. (Titles are for informational purposes only.)</p>
+
+    <div class="supporters-grid">
+
+            <details class="supporter-card">
+        <summary>Adam Loraine</summary>
+        <div class="supporter-popup"><strong>Adam Loraine</strong>Former Mayor of San Mateo; City Council Member, District 5</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Alex Khojikian</summary>
+        <div class="supporter-popup"><strong>Alex Khojikian</strong>San Mateo City Manager</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Chris Eckert</summary>
+        <div class="supporter-popup"><strong>Chris Eckert</strong>SF Peninsula Real Estate Expert</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Danielle Cwirko-Godycki</summary>
+        <div class="supporter-popup"><strong>Danielle Cwirko-Godycki</strong>San Mateo City Council Member, District 4</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Dave Schappert</summary>
+        <div class="supporter-popup"><strong>Dave Schappert</strong>Retired PG&E Troubleman of 40 years, and 50-year resident of San Mateo</div>
+      </details>
+      
+      <details class="supporter-card">
+        <summary>Jan Busa</summary>
+        <div class="supporter-popup"><strong>Jan Busa</strong>Board Member, San Mateo Sister City Toyonaka</div>
+      </details>
+      
+      <details class="supporter-card">
+        <summary>John Feeley</summary>
+        <div class="supporter-popup"><strong>John Feeley</strong>Board Member, SF Giants Community Fund<br>Minority Owner, Stockton Ports (Minor League Baseball Team)</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Kevin Lucido</summary>
+        <div class="supporter-popup"><strong>Kevin Lucido</strong>Founder and Community Advocate, This Diamond is a Gem; 40+ year resident of San Mateo</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Lisa Diaz Nash</summary>
+        <div class="supporter-popup"><strong>Lisa Diaz Nash</strong>Former Mayor of San Mateo / Current Council Member, District 1</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Michael Ragan</summary>
+        <div class="supporter-popup"><strong>Michael Ragan</strong>President, Beresford Hillsdale Neighborhood Association  </div>
+      </details>
+      
+      <details class="supporter-card">
+        <summary>Mikenna Rase</summary>
+        <div class="supporter-popup"><strong>Mikenna Rase</strong>Community Member</div>
+      </details>
+
+            <details class="supporter-card">
+        <summary>Nicole Fernandez</summary>
+        <div class="supporter-popup"><strong>Nicole Fernandez</strong>Mayor and City Council Member, District 2</div>
+      </details>
+
+      
+
+      <details class="supporter-card">
+        <summary>Richard Spencer</summary>
+        <div class="supporter-popup"><strong>Richard Spencer</strong>Former President, San Mateo Little League American<br>Board of Directors, West Coast Stock Car Motor Sports Hall of Fame</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Rich Hedges</summary>
+        <div class="supporter-popup"><strong>Rich Hedges</strong>Former City of San Mateo Council Member;
+Current Member of San Mateo Police Department Neighborhood Watch Board </div>
+      </details>
+      
+      <details class="supporter-card">
+        <summary>Rob Newsom</summary>
+        <div class="supporter-popup"><strong>Rob Newsom</strong>San Mateo City Council Member, District 3; Former Mayor</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Rod Linhares</summary>
+        <div class="supporter-popup"><strong>Rod Linhares</strong>District 5 Neighborhood Organizer</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Ron Marblestone</summary>
+        <div class="supporter-popup"><strong>Ron Marblestone</strong>Former Planning Commissioner, City of San Mateo<br>Former President, San Mateo Little League American<br>Former President, San Mateo/Belmont Babe Ruth League<br>Partner, Branson, Brinkop, Griffith &amp; Campo</div>
+      </details>
+
+      <details class="supporter-card">
+        <summary>Steve Sell</summary>
+        <div class="supporter-popup"><strong>Steve Sell</strong>Aragon High School-Athletic Director, Central Coast Section-Past 		President, California Interscholastic Federation-Executive Committee</div>
+      </details>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ee777281c34446b1a1d6f0676f7f74c2"}'></script><!-- End Cloudflare Web Analytics -->
+      <details class="supporter-card">
+        <summary>Tom Lease</summary>
+        <div class="supporter-popup"><strong>Tom Lease</strong>City of San Mateo Senior Advisory Commission</div>
+      </details>
+
+<div class="supporter-card supporter-more">And more...</div>
+
     </div>
 
-  </div>
-</section>
+    <a class="supporters-cta" href="mailto:thisdiamondisagem@gmail.com">Join us in supporting the future of Fitzgerald Field.</a>
+  </section>
+
+  <!-- PHOTO GRID -->
+  <section class="photo-grid">
+    <img src="images/photo1.jpg" alt="photo1">
+    <img src="images/photo2.jpg" alt="photo2">
+    <img src="images/photo3.jpg" alt="photo3">
+    <img src="images/photo4.jpg" alt="photo4">
+    <img src="images/photo5.jpg" alt="photo5">
+    <img src="images/photo6.jpg" alt="photo6">
+    <img src="images/photo7.jpg" alt="photo7">
+    <img src="images/photo8.jpg" alt="photo8">
+  </section>
+
+  <!-- FOOTER -->
+  <section class="card section">
+    <p>Fitzgerald Field has a long history in San Mateo.</p>
+
+    <p>What comes next is an open question—and one that starts with the community. Please email “I’m IN!” to...</p>
+
+    <a href="mailto:thisdiamondisagem@gmail.com" class="btn">This Diamond Is a Gem</a>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var cards = document.querySelectorAll(
+    ".supporters-grid details.supporter-card"
+  );
+  var desktopPointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  );
+
+  function closeAllCards() {
+    cards.forEach(function (card) {
+      card.removeAttribute("open");
+      var popup = card.querySelector(".supporter-popup");
+      if (popup) {
+        popup.style.removeProperty("display");
+      }
+    });
+  }
+
+  cards.forEach(function (card) {
+    var summary = card.querySelector("summary");
+    var popup = card.querySelector(".supporter-popup");
+
+    /* Desktop: explicitly show the title on mouse entry. */
+    card.addEventListener("mouseenter", function () {
+      if (desktopPointer.matches && popup) {
+        popup.style.setProperty("display", "block", "important");
+      }
+    });
+
+    /* Desktop: hide the title when the mouse leaves. */
+    card.addEventListener("mouseleave", function () {
+      if (desktopPointer.matches && popup) {
+        popup.style.removeProperty("display");
+        card.removeAttribute("open");
+      }
+    });
+
+    /* Touchscreen: tap a name to show or hide its title. */
+    summary.addEventListener("click", function (event) {
+      if (desktopPointer.matches) {
+        return;
+      }
+
+      event.preventDefault();
+
+      var wasOpen = card.hasAttribute("open");
+      closeAllCards();
+
+      if (!wasOpen) {
+        card.setAttribute("open", "");
+      }
+    });
+  });
+
+  /* Touchscreen: tap outside the cards to close the title. */
+  document.addEventListener("click", function (event) {
+    if (
+      !desktopPointer.matches &&
+      !event.target.closest(".supporters-grid .supporter-card")
+    ) {
+      closeAllCards();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
