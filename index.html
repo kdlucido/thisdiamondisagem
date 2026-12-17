@@ -42,14 +42,17 @@
 
     .quote-carousel-track {
       display: flex;
-      gap: 24px;
+      gap: 0;
       width: max-content;
       animation: scrollQuotes 75s linear infinite;
       padding: 10px 0;
+      will-change: transform;
     }
 
-    .quote-carousel-track:hover {
-      animation-play-state: paused;
+    .quote-carousel-group {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 24px;
     }
 
     .quote-card {
@@ -115,11 +118,11 @@
 
     @keyframes scrollQuotes {
       0% {
-        transform: translateX(100vw);
+        transform: translateX(0);
       }
 
       100% {
-        transform: translateX(-100%);
+        transform: translateX(-50%);
       }
     }
 
@@ -264,21 +267,21 @@
     }
 
     /* DESKTOP: reliably display the title while hovering. */
-    @media (hover: hover) and (pointer: fine) {
-      .supporters-grid .supporter-card:hover > .supporter-popup,
-      .supporters-grid .supporter-card:focus-within > .supporter-popup {
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-      }
-    }
+@media (hover: hover) and (pointer: fine) {
+  .supporters-grid .supporter-card:hover > .supporter-popup,
+  .supporters-grid .supporter-card:focus-within > .supporter-popup {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
 
-    /* TOUCHSCREEN: display the title when the card is open. */
-    .supporters-grid .supporter-card[open] > .supporter-popup {
-      display: block !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-    }
+/* TOUCHSCREEN: display the title when the card is open. */
+.supporters-grid .supporter-card[open] > .supporter-popup {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
 
     .supporters-cta {
       display: inline-block;
@@ -417,6 +420,7 @@
   <!-- QUOTE CAROUSEL -->
   <section class="quote-carousel-section">
     <div class="quote-carousel-track">
+      <div class="quote-carousel-group">
 
       <div class="quote-card white">
         <div class="quote-mark">“</div>
@@ -484,6 +488,78 @@
         </div>
       </div>
 
+
+      </div>
+      <div class="quote-carousel-group" aria-hidden="true">
+
+      <div class="quote-card white">
+        <div class="quote-mark">“</div>
+        <div class="quote-text">
+          Central Park is perhaps the most treasured and visited public park in San Mateo and holds special value to the community due to its unique mix of amenities and historic features.
+        </div>
+        <div class="quote-attribution">
+          <div class="quote-name">Alex Khojikian</div>
+          <div class="quote-role">San Mateo City Manager</div>
+        </div>
+      </div>
+
+      <div class="quote-card green">
+        <div class="quote-mark">“</div>
+        <div class="quote-text">
+          A vibrant ballpark isn’t just about baseball—it’s where neighbors meet at summer concerts, families share experiences, and San Mateo becomes an even more exciting place to call home.
+        </div>
+        <div class="quote-attribution">
+          <div class="quote-name">Chris Eckert</div>
+          <div class="quote-role">SF Peninsula Real Estate Expert</div>
+        </div>
+      </div>
+
+      <div class="quote-card white">
+        <div class="quote-mark">“</div>
+        <div class="quote-text">
+          San Mateo deserves a multi-use field that reflects the pride of this community—for all sports, events, and activities.
+        </div>
+        <div class="quote-attribution">
+          <div class="quote-name">Kevin Lucido</div>
+          <div class="quote-role">Founder and Community Advocate, This Diamond is a Gem; 40+ year resident of San Mateo</div>
+        </div>
+      </div>
+
+      <div class="quote-card green">
+        <div class="quote-mark">“</div>
+        <div class="quote-text">
+          This park can become a gathering place for generations, showcasing the best of San Mateo and creating memories that last a lifetime.
+        </div>
+        <div class="quote-attribution">
+          <div class="quote-name">Lisa Diaz Nash</div>
+          <div class="quote-role">Former Mayor of San Mateo / Current Council Member, District 1</div>
+        </div>
+      </div>
+
+      <div class="quote-card white">
+        <div class="quote-mark">“</div>
+        <div class="quote-text">
+          The ballpark has long been an important part of San Mateo’s community identity and downtown character.
+        </div>
+        <div class="quote-attribution">
+          <div class="quote-name">Mikenna Rase</div>
+          <div class="quote-role">Community Member, San Mateo</div>
+        </div>
+      </div>
+
+      <div class="quote-card green">
+        <div class="quote-mark">“</div>
+        <div class="quote-text">
+          At a new ballpark, seniors could stroll the site, sit in the plaza with a coffee, enjoy the outdoors—or watch a game.
+        </div>
+        <div class="quote-attribution">
+          <div class="quote-name">Tom Lease</div>
+          <div class="quote-role">City of San Mateo Senior Advisory Commission</div>
+        </div>
+      </div>
+
+
+      </div>
     </div>
   </section>
 
@@ -494,7 +570,7 @@
 
     <div class="supporters-grid">
 
-      <details class="supporter-card">
+            <details class="supporter-card">
         <summary>Adam Loraine</summary>
         <div class="supporter-popup"><strong>Adam Loraine</strong>Former Mayor of San Mateo; City Council Member, District 5</div>
       </details>
@@ -541,7 +617,7 @@
 
       <details class="supporter-card">
         <summary>Michael Ragan</summary>
-        <div class="supporter-popup"><strong>Michael Ragan</strong>President, Beresford Hillsdale Neighborhood Association</div>
+        <div class="supporter-popup"><strong>Michael Ragan</strong>President, Beresford Hillsdale Neighborhood Association  </div>
       </details>
 
       <details class="supporter-card">
@@ -549,10 +625,12 @@
         <div class="supporter-popup"><strong>Mikenna Rase</strong>Community Member</div>
       </details>
 
-      <details class="supporter-card">
+            <details class="supporter-card">
         <summary>Nicole Fernandez</summary>
         <div class="supporter-popup"><strong>Nicole Fernandez</strong>Mayor and City Council Member, District 2</div>
       </details>
+
+
 
       <details class="supporter-card">
         <summary>Richard Spencer</summary>
@@ -562,7 +640,7 @@
       <details class="supporter-card">
         <summary>Rich Hedges</summary>
         <div class="supporter-popup"><strong>Rich Hedges</strong>Former City of San Mateo Council Member;
-Current Member of San Mateo Police Department Neighborhood Watch Board</div>
+Current Member of San Mateo Police Department Neighborhood Watch Board </div>
       </details>
 
       <details class="supporter-card">
@@ -582,19 +660,16 @@ Current Member of San Mateo Police Department Neighborhood Watch Board</div>
 
       <details class="supporter-card">
         <summary>Steve Sell</summary>
-        <div class="supporter-popup"><strong>Steve Sell</strong>Aragon High School-Athletic Director, Central Coast Section-Past President, California Interscholastic Federation-Executive Committee</div>
+        <div class="supporter-popup"><strong>Steve Sell</strong>Aragon High School-Athletic Director, Central Coast Section-Past 		President, California Interscholastic Federation-Executive Committee</div>
       </details>
 
-      <!-- Cloudflare Web Analytics -->
-      <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ee777281c34446b1a1d6f0676f7f74c2"}'></script>
-      <!-- End Cloudflare Web Analytics -->
-
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ee777281c34446b1a1d6f0676f7f74c2"}'></script><!-- End Cloudflare Web Analytics -->
       <details class="supporter-card">
         <summary>Tom Lease</summary>
         <div class="supporter-popup"><strong>Tom Lease</strong>City of San Mateo Senior Advisory Commission</div>
       </details>
 
-      <div class="supporter-card supporter-more">And more...</div>
+<div class="supporter-card supporter-more">And more...</div>
 
     </div>
 
